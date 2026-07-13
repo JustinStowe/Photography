@@ -2,6 +2,12 @@
 
 require("dotenv").config();
 
+if (!process.env.MONGO_URI || !process.env.SECRET) {
+  throw new Error(
+    "Missing required env vars. Set MONGO_URI and SECRET in your .env file (see .env.example)."
+  );
+}
+
 /**
  * Requirements
  */
